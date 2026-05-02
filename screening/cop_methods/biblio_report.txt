@@ -1,0 +1,12 @@
+==== BIBLIOMETRIC REPORT ====
+Avg shared refs / pair          : 0.0263
+Jaccard refs                    : 0.0008
+Avg shared kws / pair           : 0.1105
+Jaccard kws                     : 0.0233
+Pairs ≥1 common ref             : 5
+Unique common refs              : 3
+Sum intersections refs          : 5
+Pairs ≥1 common kw              : 21
+KWs in ≥2 articles              : 1
+Avg mutual citations            : 0.0632
+Total mutual citations          : 2
