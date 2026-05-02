@@ -17,7 +17,10 @@ jupyter:
 
 
 
-## Imports
+## General configuration
+
+
+General imports
 
 ```python
 # Import other libraries 
@@ -31,7 +34,31 @@ import seaborn as sbs
 # Options for plots
 plt.rcParams['figure.figsize'] = (10, 6)
 sbs.set('paper')
+```
 
+```python
+# Load the CSV files
+base_data_dir = '../data-bib/'
+campaign = 'campaign-cop'
+# merge paths
+data_dir = os.path.join(base_data_dir, campaign)
+# read all files in dir
+files = os.listdir(data_dir)
+print(f"Files in {data_dir}: {files}")
+```
+
+## Screening using `EmbedSLR`
+
+[EmbedSLR](https://github.com/s-matysik/EmbedSLR/) is a concise Python framework that performs **deterministic, embedding-based ranking of publications and a bibliometric audit** (keywords, authors, citations) to speed up the **screening phase** in systematic literature reviews. 
+
+
+
+## Litstudy
+
+
+### Imports
+
+```python
 # Import litstudy
 path = os.path.abspath(os.path.join('..'))
 if path not in sys.path:
@@ -46,14 +73,6 @@ pybliometrics.scopus.utils.init()
 ## Collecting the dataset
 
 ```python
-# Load the CSV files
-base_data_dir = '../data-bib/'
-campaign = 'campaign-cop'
-# merge paths
-data_dir = os.path.join(base_data_dir, campaign)
-# read all files in dir
-files = os.listdir(data_dir)
-print(f"Files in {data_dir}: {files}")
 # read and collect all bibtex files using litstudy 
 docsets = { }
 for file in files:
@@ -109,6 +128,25 @@ for d in merged_docset.itertuples():
     data = d[1]
     print("- ", doc.title, doc.authors) #type(doc), data)
 ```
+
+## Refine with scopus
+
+```python
+try:
+    docs_scopus, docs_notfound = litstudy.refine_scopus(merged_docset)
+    if len(docs_scopus) > 0:
+        print(f"Found {len(docs_scopus)} documents in Scopus")
+        merged_docset = docs_scopus
+    else:
+        print("No documents found in Scopus, keeping original merged docset")
+except Exception as e:
+    # N.B.: you need to be connected with your university network
+    print(f"Error occurred while refining Scopus documents: {e}")
+
+```
+
+## Some analysis
+
 
 Next, we plot the number of documents per year.
 
