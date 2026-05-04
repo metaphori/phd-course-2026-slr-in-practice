@@ -63,3 +63,12 @@ Provider: `sbert` (does not require API)
 Model for sbert: `sentence-transformers/all-mpnet-base-v2`
 
 Top-N publications for metrics (ENTER = all): `20` (I would expect few contributions on this) 
+
+## Screening with ASReview
+
+Launch: `asreview lab`
+
+## Pointers
+
+- **Parsifal** for end-to-end support: **<https://parsif.al/>**
+- **VOSViewer** for graphical bib analysis: <https://www.vosviewer.com>
